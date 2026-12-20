@@ -1,0 +1,7 @@
+# weighted flag complex: a 4-cycle closed at 4, then filled by the diagonal 0-2 at 5
+flag
+edge 0 1 1
+edge 1 2 2
+edge 2 3 3
+edge 0 3 4
+edge 0 2 5

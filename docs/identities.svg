@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="576" viewBox="0 0 960 576" role="img" aria-labelledby="title desc">
+  <title id="title">What the oracle checks for a betti certificate</title>
+  <desc id="desc">The matrix identity R = D V over F_p and the six checks the independent oracle performs.</desc>
+
+  <rect x="0" y="0" width="960" height="576" rx="18" fill="#fbfcfe" stroke="#e2e8f0"/>
+
+  <text x="32" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">What the oracle checks</text>
+  <text x="32" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">A certificate is accepted only if all six claims hold. Each failure is reported as a concrete problem, never as an exception.</text>
+
+  <!-- left panel: the matrix identity -->
+  <rect x="30" y="90" width="440" height="330" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="46" y="115" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">The identity behind every certificate</text>
+  <text x="454" y="115" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#64748b">R = D · V  over F_p</text>
+
+  <!-- captions -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">
+    <text x="48" y="135">D — boundary</text>
+    <text x="180" y="135">V — unit upper</text>
+    <text x="312" y="135">R — reduced</text>
+  </g>
+
+  <!-- column labels -->
+  <g font-family="Consolas, Courier New, monospace" font-size="8.5" fill="#94a3b8" text-anchor="middle">
+    <text x="61" y="148">j0</text><text x="87" y="148">j1</text><text x="113" y="148">j2</text><text x="139" y="148">j3</text>
+    <text x="193" y="148">j0</text><text x="219" y="148">j1</text><text x="245" y="148">j2</text><text x="271" y="148">j3</text>
+    <text x="325" y="148">j0</text><text x="351" y="148">j1</text><text x="377" y="148">j2</text><text x="403" y="148">j3</text>
+  </g>
+
+  <!-- row labels for D only -->
+  <g font-family="Consolas, Courier New, monospace" font-size="8.5" fill="#94a3b8" text-anchor="end">
+    <text x="41" y="170">i0</text><text x="41" y="196">i1</text><text x="41" y="222">i2</text><text x="41" y="248">i3</text>
+  </g>
+
+  <!-- D grid: col 3 has rows 0 and 1 nonzero (p = 2) -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <rect x="48" y="152" width="26" height="26" fill="#ffffff"/><rect x="74" y="152" width="26" height="26" fill="#ffffff"/><rect x="100" y="152" width="26" height="26" fill="#ffffff"/><rect x="126" y="152" width="26" height="26" fill="#e0e7ff"/>
+    <rect x="48" y="178" width="26" height="26" fill="#ffffff"/><rect x="74" y="178" width="26" height="26" fill="#ffffff"/><rect x="100" y="178" width="26" height="26" fill="#ffffff"/><rect x="126" y="178" width="26" height="26" fill="#e0e7ff"/>
+    <rect x="48" y="204" width="26" height="26" fill="#ffffff"/><rect x="74" y="204" width="26" height="26" fill="#ffffff"/><rect x="100" y="204" width="26" height="26" fill="#ffffff"/><rect x="126" y="204" width="26" height="26" fill="#ffffff"/>
+    <rect x="48" y="230" width="26" height="26" fill="#ffffff"/><rect x="74" y="230" width="26" height="26" fill="#ffffff"/><rect x="100" y="230" width="26" height="26" fill="#ffffff"/><rect x="126" y="230" width="26" height="26" fill="#ffffff"/>
+  </g>
+  <!-- V grid: identity, diagonal tinted -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <rect x="180" y="152" width="26" height="26" fill="#ccfbf1"/><rect x="206" y="152" width="26" height="26" fill="#ffffff"/><rect x="232" y="152" width="26" height="26" fill="#ffffff"/><rect x="258" y="152" width="26" height="26" fill="#ffffff"/>
+    <rect x="180" y="178" width="26" height="26" fill="#ffffff"/><rect x="206" y="178" width="26" height="26" fill="#ccfbf1"/><rect x="232" y="178" width="26" height="26" fill="#ffffff"/><rect x="258" y="178" width="26" height="26" fill="#ffffff"/>
+    <rect x="180" y="204" width="26" height="26" fill="#ffffff"/><rect x="206" y="204" width="26" height="26" fill="#ffffff"/><rect x="232" y="204" width="26" height="26" fill="#ccfbf1"/><rect x="258" y="204" width="26" height="26" fill="#ffffff"/>
+    <rect x="180" y="230" width="26" height="26" fill="#ffffff"/><rect x="206" y="230" width="26" height="26" fill="#ffffff"/><rect x="232" y="230" width="26" height="26" fill="#ffffff"/><rect x="258" y="230" width="26" height="26" fill="#ccfbf1"/>
+  </g>
+  <!-- R grid: same as D here -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <rect x="312" y="152" width="26" height="26" fill="#ffffff"/><rect x="338" y="152" width="26" height="26" fill="#ffffff"/><rect x="364" y="152" width="26" height="26" fill="#ffffff"/><rect x="390" y="152" width="26" height="26" fill="#ffe4e6"/>
+    <rect x="312" y="178" width="26" height="26" fill="#ffffff"/><rect x="338" y="178" width="26" height="26" fill="#ffffff"/><rect x="364" y="178" width="26" height="26" fill="#ffffff"/><rect x="390" y="178" width="26" height="26" fill="#ffe4e6"/>
+    <rect x="312" y="204" width="26" height="26" fill="#ffffff"/><rect x="338" y="204" width="26" height="26" fill="#ffffff"/><rect x="364" y="204" width="26" height="26" fill="#ffffff"/><rect x="390" y="204" width="26" height="26" fill="#ffffff"/>
+    <rect x="312" y="230" width="26" height="26" fill="#ffffff"/><rect x="338" y="230" width="26" height="26" fill="#ffffff"/><rect x="364" y="230" width="26" height="26" fill="#ffffff"/><rect x="390" y="230" width="26" height="26" fill="#ffffff"/>
+  </g>
+
+  <!-- grid entries -->
+  <g font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#0f172a" text-anchor="middle">
+    <!-- D -->
+    <text x="61" y="170">0</text><text x="87" y="170">0</text><text x="113" y="170">0</text><text x="139" y="170">1</text>
+    <text x="61" y="196">0</text><text x="87" y="196">0</text><text x="113" y="196">0</text><text x="139" y="196">1</text>
+    <text x="61" y="222">0</text><text x="87" y="222">0</text><text x="113" y="222">0</text><text x="139" y="222">0</text>
+    <text x="61" y="248">0</text><text x="87" y="248">0</text><text x="113" y="248">0</text><text x="139" y="248">0</text>
+    <!-- V -->
+    <text x="193" y="170">1</text><text x="219" y="170">0</text><text x="245" y="170">0</text><text x="271" y="170">0</text>
+    <text x="193" y="196">0</text><text x="219" y="196">1</text><text x="245" y="196">0</text><text x="271" y="196">0</text>
+    <text x="193" y="222">0</text><text x="219" y="222">0</text><text x="245" y="222">1</text><text x="271" y="222">0</text>
+    <text x="193" y="248">0</text><text x="219" y="248">0</text><text x="245" y="248">0</text><text x="271" y="248">1</text>
+    <!-- R -->
+    <text x="325" y="170">0</text><text x="351" y="170">0</text><text x="377" y="170">0</text><text x="403" y="170">1</text>
+    <text x="325" y="196">0</text><text x="351" y="196">0</text><text x="377" y="196">0</text><text x="403" y="196">1</text>
+    <text x="325" y="222">0</text><text x="351" y="222">0</text><text x="377" y="222">0</text><text x="403" y="222">0</text>
+    <text x="325" y="248">0</text><text x="351" y="248">0</text><text x="377" y="248">0</text><text x="403" y="248">0</text>
+  </g>
+
+  <text x="166" y="222" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#475569">·</text>
+  <text x="298" y="222" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#475569">=</text>
+
+  <!-- definitions under the grids -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">
+    <text x="46" y="279">D[i, j] = coefficient of σ_i in ∂σ_j, oriented and taken mod p. Drawn for p = 2, so −1 ≡ 1.</text>
+    <text x="46" y="297">V is unit upper triangular: V[j, j] = 1 and V[i, j] = 0 for every i &gt; j.</text>
+    <text x="46" y="315">R[i, j] = Σ_k D[i, k] · V[k, j] mod p, checked for every column j and every row i.</text>
+  </g>
+  <rect x="46" y="330" width="408" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <g font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0f172a">
+    <text x="56" y="346">reduce[j].r lists (i, R[i, j]) for nonzero entries</text>
+    <text x="56" y="361">reduce[j].v lists (k, V[k, j]) for nonzero entries</text>
+  </g>
+  <text x="46" y="398" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">A certificate may list the simplices in any valid order; the oracle never assumes canonical order.</text>
+
+  <!-- right panel: the six checks -->
+  <rect x="486" y="90" width="444" height="330" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="502" y="115" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">The six checks, in order</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <!-- item 1 -->
+    <circle cx="513" cy="139" r="9" fill="#4338ca"/>
+    <text x="513" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1</text>
+    <text x="530" y="143" font-size="11.5" font-weight="600" fill="#0f172a">Shape and bounds</text>
+    <text x="530" y="158" font-size="10.5" fill="#475569">sizes agree; indices in range; coefficients reduced mod p</text>
+    <!-- item 2 -->
+    <circle cx="513" cy="181" r="9" fill="#4338ca"/>
+    <text x="513" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">2</text>
+    <text x="530" y="185" font-size="11.5" font-weight="600" fill="#0f172a">It is a complex, not just a list</text>
+    <text x="530" y="200" font-size="10.5" fill="#475569">distinct simplices; values nondecreasing; every face present,</text>
+    <text x="530" y="214" font-size="10.5" fill="#475569">earlier in the file, and never valued above its coface</text>
+    <!-- item 3 -->
+    <circle cx="513" cy="236" r="9" fill="#4338ca"/>
+    <text x="513" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3</text>
+    <text x="530" y="240" font-size="11.5" font-weight="600" fill="#0f172a">V is unit upper triangular</text>
+    <text x="530" y="255" font-size="10.5" fill="#475569">V[j, j] = 1, and no entry lies below the diagonal</text>
+    <!-- item 4 -->
+    <circle cx="513" cy="279" r="9" fill="#4338ca"/>
+    <text x="513" y="283" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">4</text>
+    <text x="530" y="283" font-size="11.5" font-weight="600" fill="#0f172a">dV = R, column by column</text>
+    <text x="530" y="298" font-size="10.5" fill="#475569">each R_j is rebuilt from ∂σ_j and V_j using the oracle’s own</text>
+    <text x="530" y="312" font-size="10.5" fill="#475569">boundary operator and its own modular inverse</text>
+    <!-- item 5 -->
+    <circle cx="513" cy="334" r="9" fill="#4338ca"/>
+    <text x="513" y="338" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">5</text>
+    <text x="530" y="338" font-size="11.5" font-weight="600" fill="#0f172a">Pivots are legal</text>
+    <text x="530" y="353" font-size="10.5" fill="#475569">low(j) = max supp R_j: distinct, below j, and column low(j)</text>
+    <text x="530" y="367" font-size="10.5" fill="#475569">carries no pivot of its own (it is a birth column)</text>
+    <!-- item 6 -->
+    <circle cx="513" cy="388" r="9" fill="#4338ca"/>
+    <text x="513" y="392" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">6</text>
+    <text x="530" y="392" font-size="11.5" font-weight="600" fill="#0f172a">Barcodes follow from the pivots</text>
+    <text x="530" y="407" font-size="10.5" fill="#475569">same multiset per dimension; deaths above births; nothing missing</text>
+  </g>
+
+  <!-- bottom panel -->
+  <rect x="30" y="432" width="900" height="106" rx="10" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="46" y="454" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#64748b">WHY PASSING EVERY CHECK IS ENOUGH</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#334155">
+    <text x="46" y="474">Because V is invertible over F_p and dV = R, R = D·V is obtained from D by invertible column operations, so R has the same column dependencies as D.</text>
+    <text x="46" y="492">The distinct pivots below the diagonal pair each death column with a birth column; zero columns without a pivot are essential classes. Barcodes are a</text>
+    <text x="46" y="510">function of that pairing alone, so the oracle rebuilds them from the pivots and compares them with the claim as multisets per dimension.</text>
+  </g>
+  <text x="32" y="558" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748b">betti check cert.json · accepted: exit 0 · rejected: problems listed, exit 1</text>
+  <text x="928" y="558" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748b">bad input: exit 3 · internal invariant: exit 2</text>
+</svg>

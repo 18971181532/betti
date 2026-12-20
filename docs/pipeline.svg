@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">The betti pipeline</title>
+  <desc id="desc">Inputs pass through a filtration, column reduction over F_p, a JSON certificate, and an independent oracle check.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="520" rx="18" fill="#fbfcfe" stroke="#e2e8f0"/>
+
+  <text x="32" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">betti — exact persistent homology with a checkable witness</text>
+  <text x="32" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Values are exact rationals, coefficients are integers mod p, and the last box shares no arithmetic with the first four.</text>
+
+  <!-- arrows between stages -->
+  <line x1="188" y1="222" x2="210" y2="222" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="374" y1="222" x2="396" y2="222" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="560" y1="222" x2="582" y2="222" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="746" y1="222" x2="768" y2="222" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- stage 1: input -->
+  <g>
+    <rect x="30" y="96" width="156" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M30 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#4338ca"/>
+    <text x="42" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">1 · INPUT</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0f172a">
+      <text x="42" y="142">explicit</text>
+      <text x="42" y="157.5">  v1 v2 … @ t</text>
+      <text x="42" y="173">lower-star</text>
+      <text x="42" y="188.5">  value v t + simplex</text>
+      <text x="42" y="204">flag</text>
+      <text x="42" y="219.5">  edge u v w</text>
+      <text x="42" y="235">  vertex v w</text>
+      <text x="42" y="250.5" fill="#475569">parse_filtration()</text>
+      <text x="42" y="266" fill="#475569">errors: file:line:</text>
+      <text x="42" y="288" fill="#4338ca">→ Filtration</text>
+    </g>
+  </g>
+
+  <!-- stage 2: filtration -->
+  <g>
+    <rect x="216" y="96" width="156" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M216 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#0f766e"/>
+    <text x="228" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">2 · FILTRATION</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0f172a">
+      <text x="228" y="142">simplices σ ⊂ ℕ^k</text>
+      <text x="228" y="157.5">strictly increasing</text>
+      <text x="228" y="173">values ∈ Q, exact</text>
+      <text x="228" y="188.5">face value ≤ coface</text>
+      <text x="228" y="204">faces all present</text>
+      <text x="228" y="219.5">canonical order:</text>
+      <text x="228" y="235">  (value, dim, σ)</text>
+      <text x="228" y="250.5" fill="#475569">unlisted faces get</text>
+      <text x="228" y="266" fill="#475569">the coface rule</text>
+      <text x="228" y="288" fill="#0f766e">→ ordered Filtration</text>
+    </g>
+  </g>
+
+  <!-- stage 3: reduction -->
+  <g>
+    <rect x="402" y="96" width="156" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M402 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#b45309"/>
+    <text x="414" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">3 · REDUCTION</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0f172a">
+      <text x="414" y="142">for each column j:</text>
+      <text x="414" y="157.5">  R_j = ∂σ_j, V_j = e_j</text>
+      <text x="414" y="173">  low = max supp R_j</text>
+      <text x="414" y="188.5">  while low is a pivot:</text>
+      <text x="414" y="204">    R_j += f · R_low</text>
+      <text x="414" y="219.5">    V_j += f · V_low</text>
+      <text x="414" y="235">    low = max supp R_j</text>
+      <text x="414" y="250.5">pivot (low, j)</text>
+      <text x="414" y="266">  → bar [v_low, v_j)</text>
+      <text x="414" y="281.5" fill="#475569">unpivoted zero column</text>
+      <text x="414" y="297" fill="#475569">  → bar [v_j, ∞)</text>
+    </g>
+  </g>
+
+  <!-- stage 4: certificate -->
+  <g>
+    <rect x="588" y="96" width="156" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M588 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#be123c"/>
+    <text x="600" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">4 · CERTIFICATE</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0f172a">
+      <text x="600" y="142">claim = persistence</text>
+      <text x="600" y="157.5">prime = p</text>
+      <text x="600" y="173">simplices = [...]</text>
+      <text x="600" y="188.5">values = [...]</text>
+      <text x="600" y="204">reduce[j] = {r, v}</text>
+      <text x="600" y="219.5" fill="#475569">  r, v sparse:</text>
+      <text x="600" y="235" fill="#475569">  [[row, coeff], …]</text>
+      <text x="600" y="250.5">barcodes =</text>
+      <text x="600" y="266">  [{dim, bars}]</text>
+      <text x="600" y="281.5">  bar = [birth, death]</text>
+      <text x="600" y="297" fill="#475569">  death null means ∞</text>
+      <text x="600" y="312.5" fill="#475569">birth = death omitted</text>
+    </g>
+  </g>
+
+  <!-- stage 5: oracle -->
+  <g>
+    <rect x="774" y="96" width="156" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M774 106 a10 10 0 0 1 10 -10 h136 a10 10 0 0 1 10 10 v18 h-156 z" fill="#334155"/>
+    <text x="786" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="#ffffff">5 · ORACLE</text>
+    <g font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0f172a">
+      <text x="786" y="142" fill="#475569">own parser, inverse,</text>
+      <text x="786" y="157.5" fill="#475569">primality, boundary</text>
+      <text x="786" y="173">1 sizes and bounds</text>
+      <text x="786" y="188.5">2 complex axioms</text>
+      <text x="786" y="204">3 V unit upper tri.</text>
+      <text x="786" y="219.5">4 dV = R, col by col</text>
+      <text x="786" y="235">5 pivots distinct,</text>
+      <text x="786" y="250.5">  below diag, birth col</text>
+      <text x="786" y="266">6 barcodes from pivots</text>
+      <text x="786" y="288" fill="#334155">→ ok, or problems</text>
+      <text x="786" y="303.5" fill="#334155">→ exit 0 or 1</text>
+    </g>
+  </g>
+
+  <!-- worked example strip -->
+  <rect x="30" y="366" width="900" height="106" rx="10" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="46" y="389" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#64748b">WORKED EXAMPLE</text>
+  <g font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#0f172a">
+    <text x="46" y="411">$ betti bars examples/triangle.txt --json &gt; cert.json &amp;&amp; betti check cert.json</text>
+    <text x="46" y="431" fill="#be123c">certificate: persistent homology over F_2 of 7 simplices</text>
+    <text x="46" y="451" fill="#0f766e">  ok</text>
+    <text x="160" y="451" fill="#475569">H_0: [0, 1), [0, 1), [0, ∞)     H_1: [1, 2)     exit 0</text>
+  </g>
+
+  <text x="32" y="499" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748b">zero runtime dependencies · Python ≥ 3.10 · 303 tests · 13 modules</text>
+  <text x="928" y="499" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748b">exit 0 ok · 1 rejected · 2 internal · 3 bad input</text>
+</svg>

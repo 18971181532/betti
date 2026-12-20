@@ -1,0 +1,68 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run the suite
+        run: python run_tests.py
+
+      - name: The demo's seven claims
+        run: python -m betti demo
+
+      - name: Exit codes mean what the README says
+        shell: bash
+        run: |
+          set +e
+          check() {
+            expected=$1
+            shift
+            "$@" > /dev/null 2>&1
+            code=$?
+            if [ "$code" -ne "$expected" ]; then
+              echo "expected $expected, got $code: $*"
+              exit 1
+            fi
+            echo "ok $expected: $*"
+          }
+          python -m betti bars examples/triangle.txt --json > cert.json
+          python -c "import json; c=json.load(open('cert.json')); c['barcodes'][1]['bars'][0][1]='7'; json.dump(c,open('bad.json','w'))"
+          check 0 python -m betti version
+          check 0 python -m betti bars examples/triangle.txt
+          check 0 python -m betti homology examples/torus.txt
+          check 0 python -m betti check cert.json
+          check 1 python -m betti check bad.json
+          check 3 python -m betti bars
+          check 3 python -m betti frobnicate
+          check 3 python -m betti
+          check 3 python -m betti bars examples/rp2.txt --prime 4
+          check 3 python -m betti bars examples/rp2.txt --at 1 --json
+          check 3 python -m betti check examples/rp2.txt
+          rm -f cert.json bad.json
+
+      - name: Certificates parse as JSON and agree with hand checks
+        run: >
+          python -c "import json, subprocess, sys; run=lambda *a: subprocess.run([sys.executable, '-m', 'betti', *a], capture_output=True, text=True, check=True).stdout; t=json.loads(run('bars', 'examples/torus.txt', '--json')); assert [g['dim'] for g in t['barcodes']]==[0,1,2] and [len(g['bars']) for g in t['barcodes']]==[1,2,1], t; p2=json.loads(run('homology', 'examples/rp2.txt', '--json')); p3=json.loads(run('homology', 'examples/rp2.txt', '--prime', '3', '--json')); assert [len(g['bars']) for g in p2['barcodes']]==[1,1,1], p2; assert [len(g['bars']) for g in p3['barcodes']]==[1], p3; f=json.loads(run('bars', 'examples/flag.txt', '--json')); assert f['barcodes']==[{'dim':0,'bars':[['0','1'],['0','2'],['0','3'],['0',None]]},{'dim':1,'bars':[['4','5']]}], f; print('json ok')"
+
+      - name: Install it and run the console script
+        run: |
+          python -m pip install .
+          betti version
+          betti bars examples/grid.txt --json > c.json
+          betti check c.json
+          betti homology examples/rp2.txt --prime 3

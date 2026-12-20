@@ -1,0 +1,26 @@
+# lower-star filtration of a 3 x 4 triangulated grid with fixed heights
+star
+value 0 0
+value 1 5/2
+value 2 3/2
+value 3 1/2
+value 4 3/2
+value 5 1/2
+value 6 3
+value 7 2
+value 8 3
+value 9 2
+value 10 1
+value 11 0
+0 1 5
+0 4 5
+1 2 6
+1 5 6
+2 3 7
+2 6 7
+4 5 9
+4 8 9
+5 6 10
+5 9 10
+6 7 11
+6 10 11

@@ -1,0 +1,9 @@
+# the classic one-parameter filtration:
+# three vertices at 0, the three edges at 1, the triangle that fills them at 2
+0 @ 0
+1 @ 0
+2 @ 0
+0 1 @ 1
+1 2 @ 1
+0 2 @ 1
+0 1 2 @ 2
